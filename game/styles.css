@@ -1,0 +1,94 @@
+/* Loomwords — warm loom-and-thread look: deep indigo cloth, amber thread,
+   cream tiles. Everything is sized to read at a glance, even shrunk. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #191630 radial-gradient(1200px 600px at 50% -10%, #2c2350 0%, #191630 60%);
+  color: #f3ead8;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+#app { max-width: 1060px; margin: 0 auto; padding: 18px 24px 32px; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid #6b5a2e; padding-bottom: 10px;
+}
+.brand { font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #f5c95c; }
+.stats { display: flex; gap: 22px; font-size: 17px; }
+.stats strong { color: #f5c95c; }
+.timer { font-weight: bold; }
+.timer.warn { color: #ffb347; }
+.timer.danger { color: #ff6b5e; }
+.timebar { height: 6px; background: #332d55; border-radius: 3px; margin: 10px 0 4px; overflow: hidden; }
+.timebar > div { height: 100%; background: #f5c95c; border-radius: 3px; }
+
+.screen { padding: 8px 4px; }
+h1 { font-size: 46px; margin: 14px 0 4px; color: #f5c95c; letter-spacing: 3px; text-align: center; }
+h2 { font-size: 20px; margin: 0 0 10px; color: #f5c95c; }
+.tagline { text-align: center; font-size: 19px; font-style: italic; color: #e8dcbf; margin: 4px 0 18px; }
+
+.panel {
+  background: #241f42; border: 1px solid #6b5a2e; border-radius: 12px;
+  padding: 16px 20px; margin: 14px 0;
+}
+.panel.twist { background: #3a2c12; border-color: #f5c95c; }
+.panel ol { margin: 6px 0; padding-left: 22px; line-height: 1.65; font-size: 17px; }
+.panel p { line-height: 1.6; font-size: 17px; margin: 6px 0; }
+.controls p { font-size: 17px; }
+kbd {
+  background: #f3ead8; color: #191630; border-radius: 5px; padding: 2px 8px;
+  font-family: inherit; font-weight: bold; font-size: 15px;
+}
+.big {
+  display: block; margin: 20px auto 8px; padding: 14px 42px; font-size: 22px;
+  font-family: inherit; font-weight: bold; color: #191630; background: #f5c95c;
+  border: none; border-radius: 12px; cursor: pointer;
+}
+.big:hover { background: #ffd97a; }
+.foot { text-align: center; color: #b9ac8d; font-size: 14px; font-style: italic; }
+
+.loom-wrap { margin-top: 12px; }
+.loom {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin: 8px 0;
+}
+.tile {
+  aspect-ratio: 1; font-size: 30px; font-weight: bold; font-family: inherit;
+  color: #191630; background: #f3ead8; border: 2px solid #c9a94f; border-radius: 10px;
+  cursor: pointer; box-shadow: 0 3px 0 #8a7433;
+}
+.tile:hover { background: #ffe9a8; }
+.tile.used { opacity: 0.35; box-shadow: none; }
+.hint { font-size: 16px; font-style: italic; color: #e8dcbf; margin: 6px 0 0; }
+
+.forge-wrap { margin-top: 16px; }
+.current {
+  font-size: 40px; font-weight: bold; letter-spacing: 10px; text-align: center;
+  min-height: 58px; color: #f5c95c; border-bottom: 3px solid #6b5a2e; padding-bottom: 6px;
+}
+.forge-row { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+.action {
+  padding: 10px 22px; font-size: 17px; font-family: inherit; font-weight: bold;
+  color: #191630; background: #f5c95c; border: none; border-radius: 9px; cursor: pointer;
+}
+.action.ghost { background: transparent; color: #f3ead8; border: 1px solid #8a7433; }
+.action:hover { filter: brightness(1.12); }
+.message { text-align: center; font-size: 17px; min-height: 24px; margin: 12px 0 0; }
+.message.ok { color: #9be28a; }
+.message.error { color: #ff8d7e; }
+.message.info { color: #b9ac8d; font-style: italic; }
+
+.words-wrap { margin-top: 18px; }
+.round-score { float: right; color: #f3ead8; }
+.words { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; }
+.words li {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 7px 12px; margin-bottom: 6px; background: #241f42;
+  border: 1px solid #4a3f6b; border-radius: 8px; font-size: 17px;
+  break-inside: avoid;
+}
+.words li strong { letter-spacing: 2px; }
+.words li span { color: #f5c95c; font-weight: bold; white-space: nowrap; }
+.words li.empty { display: block; color: #b9ac8d; font-style: italic; }
+.best { font-size: 17px; margin: 12px 0 0; }
+.final-score { font-size: 26px; color: #f5c95c; }
